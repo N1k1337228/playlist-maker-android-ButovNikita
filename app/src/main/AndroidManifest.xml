@@ -12,7 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PlaylistMaker">
 
-        <!-- Главный экран (точка входа) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -24,16 +23,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Экран поиска -->
-        <activity
-            android:name=".SearchActivity"
-            android:exported="false" />
-
-        <!-- Экран настроек -->
-        <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
 
     </application>
 
