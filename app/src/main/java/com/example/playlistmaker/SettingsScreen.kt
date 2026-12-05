@@ -1,4 +1,4 @@
-package com.example.playlistmaker // <-- Проверь свой пакет!
+package com.example.playlistmaker
 
 import android.content.Intent
 import android.net.Uri

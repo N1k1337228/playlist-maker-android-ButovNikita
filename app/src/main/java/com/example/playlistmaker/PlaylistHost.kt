@@ -1,9 +1,11 @@
-package com.example.playlistmaker // <-- Проверь свой пакет!
+package com.example.playlistmaker
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavHostController // <-- Изменили импорт
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.google.gson.Gson
 
 enum class Screen(val route: String) {
     MAIN("main"),
@@ -12,10 +14,16 @@ enum class Screen(val route: String) {
 }
 
 @Composable
-fun PlaylistHost(navController: NavHostController) { // <-- Изменили тип здесь
+fun PlaylistHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController,
+    searchViewModel: SearchViewModel,
+    gson: Gson
+) {
     NavHost(
         navController = navController,
-        startDestination = Screen.MAIN.route
+        startDestination = Screen.MAIN.route,
+        modifier = modifier
     ) {
         composable(Screen.MAIN.route) {
             MainScreen(
@@ -25,8 +33,20 @@ fun PlaylistHost(navController: NavHostController) { // <-- Изменили т�
         }
         composable(Screen.SEARCH.route) {
             SearchScreen(
+                viewModel = searchViewModel,
+                navigateToDetailScreen = { track ->
+                    val trackJson = gson.toJson(track)
+                    navController.navigate("details/$trackJson")
+                },
                 onBackClick = { navController.popBackStack() }
             )
+        }
+        composable("details/{trackJson}") { backStackEntry ->
+            val trackJson = backStackEntry.arguments?.getString("trackJson")
+            if (trackJson != null) {
+                val track = gson.fromJson(trackJson, Track::class.java)
+                DetailsScreen(track = track)
+            }
         }
         composable(Screen.SETTINGS.route) {
             SettingsScreen(
